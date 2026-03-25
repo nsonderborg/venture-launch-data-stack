@@ -1,0 +1,10 @@
+venture_id,name,domain,industry,employee_count,country
+1,CloudNine Solutions,cloudnine.io,Software,150,United States
+1,DevPipeline Inc,devpipeline.dev,DevOps,80,United Kingdom
+1,SecureStack Ltd,securestack.com,Cybersecurity,200,Germany
+2,MedFlow Systems,medflow.health,Healthcare,300,United States
+2,TeleCare Plus,telecareplus.com,Telemedicine,45,Canada
+2,BioTrack Analytics,biotrack.io,Biotech,120,Australia
+3,TalentForge,talentforge.co,Recruiting,90,United States
+3,WorkPulse HR,workpulse.com,Human Resources,250,Netherlands
+3,SkillBridge Academy,skillbridge.edu,EdTech,60,United Kingdom

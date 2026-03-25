@@ -1,0 +1,12 @@
+venture_id,company_domain,first_name,last_name,email,role,seniority,source
+1,cloudnine.io,Sarah,Chen,sarah.chen@cloudnine.io,CTO,C-level,linkedin
+1,cloudnine.io,Marcus,Williams,marcus.williams@cloudnine.io,VP Engineering,VP,website
+1,devpipeline.dev,Anika,Patel,anika.patel@devpipeline.dev,Head of Product,Director,referral
+1,securestack.com,James,Morrison,james.morrison@securestack.com,Engineering Manager,Manager,cold_outbound
+2,medflow.health,Lisa,Nguyen,lisa.nguyen@medflow.health,CEO,C-level,event
+2,medflow.health,David,Park,david.park@medflow.health,VP Sales,VP,linkedin
+2,telecareplus.com,Emma,Johansson,emma.johansson@telecareplus.com,Product Manager,Manager,website
+2,biotrack.io,Carlos,Rivera,carlos.rivera@biotrack.io,Data Analyst,IC,referral
+3,talentforge.co,Priya,Sharma,priya.sharma@talentforge.co,CTO,C-level,linkedin
+3,workpulse.com,Tom,Baker,tom.baker@workpulse.com,Head of Operations,Director,cold_outbound
+3,skillbridge.edu,Julia,Andersson,julia.andersson@skillbridge.edu,Marketing Manager,Manager,event
