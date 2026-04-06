@@ -4,7 +4,7 @@ A plug-and-play data infrastructure prototype for venture studios launching mult
 
 ## Why This Project
 
-Venture studios launching 50-100 companies per year face a specific data challenge: each new venture needs CRM, pipeline tracking, lead scoring, GTM dashboards, and automation — but building these from scratch every time is unsustainable. This project prototypes a reusable data stack that any new venture can plug into on day one.
+Venture studios launching 50-100 companies per year face a specific data challenge: each new venture needs CRM, pipeline tracking, lead scoring, GTM dashboards, and automation. This project prototypes a reusable data stack that any new venture can plug into on day one.
 
 ## Architecture
 
