@@ -1,0 +1,20 @@
+SELECT
+    id,
+    date_id,
+    venture_id,
+    total_customers,
+    new_customers,
+    churned_customers,
+    churn_rate_pct,
+    retention_rate_pct,
+    total_users,
+    mau,
+    dau,
+    dau_mau_ratio,
+    activation_rate_pct,
+    feature_adoption_pct,
+    avg_sessions_per_user,
+    avg_session_dur_min,
+    nps_score,
+    support_tickets
+FROM {{ source('venture_stack', 'bf_product') }}

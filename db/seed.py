@@ -15,7 +15,10 @@ from datetime import datetime, timedelta, timezone
 
 import psycopg2
 import psycopg2.extras
+from dotenv import load_dotenv
 from faker import Faker
+
+load_dotenv()
 
 fake = Faker()
 Faker.seed(42)

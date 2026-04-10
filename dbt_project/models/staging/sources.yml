@@ -1,0 +1,163 @@
+version: 2
+
+sources:
+  - name: venture_stack
+    description: Raw CRM and GTM tables populated by seed.py and the ETL pipeline
+    schema: public
+    tables:
+      - name: ventures
+        description: Portfolio companies managed by the venture studio
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: name
+            tests: [not_null]
+
+      - name: companies
+        description: Target/prospect companies linked to a venture
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: venture_id
+            tests:
+              - not_null
+              - relationships:
+                  to: source('venture_stack', 'ventures')
+                  field: id
+
+      - name: contacts
+        description: People at target companies
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: venture_id
+            tests:
+              - not_null
+              - relationships:
+                  to: source('venture_stack', 'ventures')
+                  field: id
+          - name: email
+            tests: [not_null]
+
+      - name: leads
+        description: Pipeline entries tracking contact journey through funnel stages
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: contact_id
+            tests:
+              - not_null
+              - relationships:
+                  to: source('venture_stack', 'contacts')
+                  field: id
+          - name: status
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ['new', 'contacted', 'qualified', 'won', 'lost']
+
+      - name: deals
+        description: Revenue opportunities tied to qualified leads
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: lead_id
+            tests:
+              - not_null
+              - relationships:
+                  to: source('venture_stack', 'leads')
+                  field: id
+          - name: stage
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ['discovery', 'proposal', 'negotiation', 'closed_won', 'closed_lost']
+
+      - name: activities
+        description: Touchpoints and interactions with contacts
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: type
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ['email_sent', 'demo_booked', 'call', 'meeting', 'proposal_sent']
+
+      - name: lead_scores
+        description: Computed lead qualification scores (0-100)
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: lead_id
+            tests:
+              - unique
+              - not_null
+              - relationships:
+                  to: source('venture_stack', 'leads')
+                  field: id
+          - name: score
+            tests: [not_null]
+
+      # ------------------------------------------------------------------
+      # Bifrost Studios — Star Schema tables
+      # ------------------------------------------------------------------
+      - name: bf_ventures
+        description: Bifrost portfolio ventures with stage, sector, equity
+        columns:
+          - name: venture_id
+            tests: [unique, not_null]
+
+      - name: bf_dates
+        description: Monthly date spine for Bifrost data
+        columns:
+          - name: date_id
+            tests: [unique, not_null]
+
+      - name: bf_channels
+        description: Marketing/acquisition channels
+        columns:
+          - name: channel_id
+            tests: [unique, not_null]
+
+      - name: bf_finance
+        description: Monthly financial metrics (MRR, ARR, burn, gross margin)
+        columns:
+          - name: venture_id
+            tests:
+              - not_null
+              - relationships:
+                  to: source('venture_stack', 'bf_ventures')
+                  field: venture_id
+          - name: date_id
+            tests:
+              - not_null
+              - relationships:
+                  to: source('venture_stack', 'bf_dates')
+                  field: date_id
+
+      - name: bf_gtm
+        description: Monthly GTM metrics per channel (spend, leads, CAC, LTV)
+        columns:
+          - name: venture_id
+            tests:
+              - not_null
+              - relationships:
+                  to: source('venture_stack', 'bf_ventures')
+                  field: venture_id
+          - name: channel_id
+            tests:
+              - not_null
+              - relationships:
+                  to: source('venture_stack', 'bf_channels')
+                  field: channel_id
+
+      - name: bf_product
+        description: Monthly product metrics (MAU, DAU, NPS, activation, retention)
+        columns:
+          - name: venture_id
+            tests:
+              - not_null
+              - relationships:
+                  to: source('venture_stack', 'bf_ventures')
+                  field: venture_id

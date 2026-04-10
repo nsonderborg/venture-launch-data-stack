@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: portfolio_overview
+    description: Executive KPI summary per venture — leads, win rate, pipeline value, revenue
+    columns:
+      - name: venture
+        tests: [not_null, unique]
+      - name: total_leads
+        tests:
+          - not_null
+      - name: win_rate_pct
+        tests:
+          - not_null
+
+  - name: conversion_funnel
+    description: Conversion rates at each funnel stage (new → contacted → qualified → won)
+    columns:
+      - name: venture
+        tests: [not_null, unique]
+      - name: total_leads
+        tests:
+          - not_null
+
+  - name: pipeline_velocity
+    description: Average days to close deals, broken down by venture
+    columns:
+      - name: venture
+        tests: [not_null, unique]
+      - name: avg_days_to_close
+        tests:
+          - not_null
+
+  - name: attribution
+    description: Lead volume, conversion, and revenue by source channel and venture
+    columns:
+      - name: venture
+        tests: [not_null]
+      - name: source
+        tests: [not_null]
+      - name: total_leads
+        tests:
+          - not_null
+
+  - name: cohort_analysis
+    description: Monthly cohort win rates and revenue trends — tracks GTM improvement over time
+    columns:
+      - name: venture
+        tests: [not_null]
+      - name: cohort_month
+        tests: [not_null]
+      - name: total_leads
+        tests:
+          - not_null

@@ -1,0 +1,18 @@
+Bifrost Studios — Dummy Data Warehouse,
+Coverage,Apr 2025 – Mar 2026 | 7 ventures | 4 channels | ~600 rows across 3 fact tables
+,
+DIMENSION TABLES,
+dim_ventures,"Master list of ventures: stage, sector, headcount, founded, equity"
+dim_date,"Date spine: month, quarter, year, is_current flags"
+dim_channels,"Marketing/acquisition channels: paid, organic, outbound"
+dim_plans,"Product plans per venture: price, billing type"
+,
+FACT TABLES,
+fact_finance,"Monthly financial metrics per venture: MRR, ARR, burn, GM, cash, churn MRR"
+fact_gtm,"Monthly GTM metrics per venture per channel: spend, leads, MQLs, SQLs, CAC, LTV"
+fact_product,"Monthly product metrics per venture: MAU, DAU, activation, NPS, retention"
+,
+KEY JOINS,
+venture_id,Links all tables. Format: V001 – V007
+date_id,Links all tables. Format: YYYYMM (e.g. 202603 = Mar 2026)
+channel_id,Links fact_gtm to dim_channels. Format: CH01 – CH04

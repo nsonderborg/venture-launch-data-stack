@@ -13,6 +13,8 @@ venture-launch-data-stack/
 ├── etl/
 │   ├── pipeline.py         # Extract → Transform → Load with upsert logic
 │   ├── scoring.py          # Configurable lead scoring rules
+│   ├── ai_scoring.py       # Ollama LLM-based venture relevancy scoring
+│   ├── bifrost_loader.py   # Load Bifrost star schema CSVs (EU number parsing)
 │   ├── config.py           # DB connection, scoring weights, source config
 │   └── README.md
 ├── sql/
@@ -21,14 +23,26 @@ venture-launch-data-stack/
 │   ├── attribution.sql
 │   ├── portfolio_overview.sql
 │   ├── lead_scoring_refresh.sql
+│   ├── cohort_analysis.sql     # Monthly cohort win rate + revenue trends
 │   └── README.md
+├── dbt_project/
+│   ├── dbt_project.yml         # dbt config
+│   ├── profiles.yml            # Connection profiles (env var driven)
+│   └── models/
+│       ├── staging/            # Source definitions + staging views (stg_*)
+│       └── marts/              # Analytics models (portfolio, funnel, velocity, attribution, cohort)
 ├── app/
-│   ├── dashboard.py        # Streamlit app with 4 views
+│   ├── dashboard.py            # Streamlit app with 5 views (added Cohort Analysis)
 │   └── README.md
+├── tests/
+│   ├── conftest.py             # Shared DB fixtures
+│   ├── test_schema.py          # Schema constraint validation
+│   ├── test_scoring.py         # Scoring determinism + factor tests
+│   └── test_etl.py             # Transform logic + SQL smoke tests
 ├── automation/
-│   ├── alerts.py           # Stale lead + stuck deal detection
+│   ├── alerts.py               # Stale lead + stuck deal detection
 │   └── README.md
-├── docker-compose.yml      # PostgreSQL + Streamlit
+├── docker-compose.yml          # PostgreSQL + Streamlit
 ├── requirements.txt
 ├── .env.example
 ├── CLAUDE.md
@@ -41,7 +55,10 @@ venture-launch-data-stack/
 - **SQLAlchemy** — use only for ETL inserts/upserts, not for analytics
 - **psycopg2** — for direct query execution in dashboard and automation
 - **Streamlit** — single-file dashboard app, use `st.cache_data` for query caching
-- **Plotly** — for all charts (funnel, bar, KPI cards)
+- **Plotly** — for all charts (funnel, bar, line, KPI cards)
+- **dbt** — analytics engineering layer with staging views, mart tables, source tests, and lineage
+- **Ollama** — local LLM (llama3.2) for AI-powered venture relevancy scoring
+- **pytest** — data quality tests (schema constraints, scoring determinism, ETL idempotency)
 - **Docker Compose** — PostgreSQL service + app service
 - **No ORM for schema** — write raw DDL in `schema.sql`
 
@@ -57,9 +74,11 @@ Follow this sequence — each step is independently demonstrable:
 1. `db/schema.sql` → `db/seed.py` (get a populated database)
 2. `sql/*.sql` (prove SQL proficiency, can be tested against seeded data)
 3. `etl/pipeline.py` + `etl/scoring.py` (prove Python ETL)
-4. `app/dashboard.py` (prove end-to-end visualisation)
-5. `automation/alerts.py` (prove workflow automation)
-6. `README.md` with Mermaid architecture diagram
+4. `dbt_project/` (prove modern analytics engineering — staging, marts, source tests)
+5. `tests/` (prove data quality discipline — schema, scoring, ETL tests)
+6. `app/dashboard.py` (prove end-to-end visualisation, 5 tabs incl. cohort analysis)
+7. `automation/alerts.py` (prove workflow automation)
+8. `README.md` with Mermaid architecture diagram
 
 ## Style Notes
 - Keep code lean and readable — this is a portfolio piece, not production software
@@ -97,4 +116,21 @@ streamlit run app/dashboard.py
 
 # Run automation alerts
 python automation/alerts.py
+
+# Load Bifrost data warehouse
+python -m etl.bifrost_loader
+
+# Run AI scoring (requires Ollama running locally)
+python -m etl.ai_scoring
+python -m etl.ai_scoring --venture-id 1    # single venture
+python -m etl.ai_scoring --rescore         # re-score all
+
+# Run dbt models
+cd dbt_project && dbt run --profiles-dir .
+
+# Run dbt tests (source + schema validation)
+cd dbt_project && dbt test --profiles-dir .
+
+# Run pytest data quality tests
+pytest tests/ -v
 ```

@@ -1,0 +1,5 @@
+channel_id,channel_name,channel_type,platform
+CH01,Google Ads,Paid,Google
+CH02,LinkedIn Ads,Paid,LinkedIn
+CH03,Organic / SEO,Organic,Web
+CH04,Outbound / SDR,Outbound,Email/LinkedIn

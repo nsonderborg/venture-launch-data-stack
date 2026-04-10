@@ -1,0 +1,21 @@
+SELECT
+    id,
+    date_id,
+    venture_id,
+    channel_id,
+    spend_eur,
+    impressions,
+    clicks,
+    leads_generated,
+    mqls,
+    sqls,
+    deals_created,
+    deals_won,
+    deals_lost,
+    cpl_eur,
+    cac_eur,
+    ltv_eur,
+    ltv_cac_ratio,
+    pipeline_value_eur,
+    win_rate_pct
+FROM {{ source('venture_stack', 'bf_gtm') }}

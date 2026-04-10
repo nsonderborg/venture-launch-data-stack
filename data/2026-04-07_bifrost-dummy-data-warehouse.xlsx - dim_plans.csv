@@ -1,0 +1,17 @@
+venture_id,plan_id,plan_name,price_eur_monthly,billing_type
+V001,P001,Starter,149 EUR,Monthly
+V001,P002,Growth,399 EUR,Monthly
+V001,P003,Enterprise,990 EUR,Annual
+V002,P004,Basic,29 EUR,Monthly
+V002,P005,Pro,79 EUR,Monthly
+V003,P006,Team,299 EUR,Monthly
+V003,P007,Business,749 EUR,Monthly
+V003,P008,Enterprise,1.999 EUR,Annual
+V004,P009,Free,0 EUR,Free
+V004,P010,Premium,12 EUR,Monthly
+V005,P011,Starter,199 EUR,Monthly
+V005,P012,Scale,599 EUR,Monthly
+V006,P013,Basic,249 EUR,Monthly
+V006,P014,Pro,599 EUR,Monthly
+V007,P015,Basic,19 EUR,Monthly
+V007,P016,Bundle,49 EUR,Monthly

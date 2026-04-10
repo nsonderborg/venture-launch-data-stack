@@ -20,6 +20,9 @@ from datetime import datetime, timezone
 
 import psycopg2
 import psycopg2.extras
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 def get_connection() -> psycopg2.extensions.connection:

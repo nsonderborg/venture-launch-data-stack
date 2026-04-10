@@ -1,0 +1,8 @@
+venture_id,name,stage,sector,hq_city,headcount,founded_month,bifrost_equity_pct,business_model
+V001,Meridian,Seed,B2B SaaS,Copenhagen,6,2025-01,"42,0%",SaaS
+V002,Heyday,Pre-Seed,eCommerce,Stockholm,4,2025-04,"48,0%",eCommerce
+V003,NorthBridge,Series A,B2B SaaS,London,14,2024-06,"35,0%",SaaS
+V004,Solstice,Pre-Seed,Consumer App,Berlin,3,2025-10,"51,0%",B2C
+V005,Vega,Seed,B2B Marketplace,Amsterdam,8,2025-03,"44,0%",Marketplace
+V006,Kestrel,Seed,LegalTech,Paris,5,2024-08,"40,0%",SaaS
+V007,Axiom,Pre-Seed,eCommerce,Lisbon,3,2025-11,"50,0%",eCommerce
